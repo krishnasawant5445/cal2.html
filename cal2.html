@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1e2f, #252542);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .box {
+            width: 360px;
+            background-color: #0f0f1a;
+            border-radius: 20px;
+            padding: 25px;
+            gap: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 100px repeat(4, 70px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .sbox {
+            background-color: #23233b;
+            color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .sbox:hover {
+            background-color: #313154;
+            transform: translateY(-2px);
+        }
+        .sbox:active {
+            transform: translateY(1px);
+        }
+        /* Style for operators */
+        .sbox:nth-child(4n+1), .sbox:last-child {
+            background-color: #3b3b5e;
+        }
+        /* Style for equal button */
+        .sbox[onclick="cal('=')"] {
+            background: linear-gradient(135deg, #ff5e62, #ff9966);
+            color: white;
+        }
+        .sbox[onclick="cal('=')"]:hover {
+            opacity: 0.9;
+        }
+        #screen {
+            grid-column: 1 / 5;
+            background-color: #05050a;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: 36px;
+            padding: 0 20px;
+            color: #00ffcc;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+            overflow-x: auto;
+            white-space: nowrap;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div class="sbox" id="screen"></div>
+        
+        <div class="sbox" onclick="cal('7')">7</div>
+        <div class="sbox" onclick="cal('8')">8</div>
+        <div class="sbox" onclick="cal('9')">9</div>
+        <div class="sbox" onclick="cal('*')">&times;</div>
+        
+        <div class="sbox" onclick="cal('4')">4</div>
+        <div class="sbox" onclick="cal('5')">5</div>
+        <div class="sbox" onclick="cal('6')">6</div>
+        <div class="sbox" onclick="cal('/')">&divide;</div>
+        
+        <div class="sbox" onclick="cal('1')">1</div>
+        <div class="sbox" onclick="cal('2')">2</div>
+        <div class="sbox" onclick="cal('3')">3</div>
+        <div class="sbox" onclick="cal('+')">+</div>
+        
+        <div class="sbox" onclick="cal('.')">.</div>
+        <div class="sbox" onclick="cal('0')">0</div>
+        <div class="sbox" onclick="cal('=')">=</div>
+        <div class="sbox" onclick="cal('-')">-</div>
+    </div>
+
+    <script>
+        let screentxt = "";
+
+        function screenupdate(txt) {
+            screentxt += txt;
+            document.getElementById("screen").innerText = screentxt;
+        }
+
+        function cal(btn) {
+            switch(btn) {
+                case '=':
+                    try {
+                        if (screentxt !== "") {
+                            let result = eval(screentxt);
+                            document.getElementById("screen").innerText = result;
+                            screentxt = result.toString(); // Keeps the result active for next calculations
+                        }
+                    } catch (error) {
+                        document.getElementById("screen").innerText = "Error";
+                        screentxt = "";
+                    }
+                    break;
+                default:
+                    screenupdate(btn);
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
